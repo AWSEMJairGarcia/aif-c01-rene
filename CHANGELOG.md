@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## 1.0.1 · 10 Dec 2026 · 15:02
+
+### Agregado
+- Al terminar el diagnóstico aparece un mensaje: los resultados se guardaron y Jair prepara el plan.
+
 ## 1.0.0 · 25 Nov 2026 · 15:41
 
 ### Agregado

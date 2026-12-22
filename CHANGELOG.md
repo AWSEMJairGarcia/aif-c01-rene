@@ -1,5 +1,11 @@
 # Historial de versiones
 
+## 1.1.0 · 22 dic 2026 · 15:58
+
+### Agregado
+- Plan armado con tu diagnóstico: Práctica 2 con tus errores y Práctica 3 de refuerzo.
+- El orden de estudio ahora es: Guía 1, Práctica 1, Práctica 2, Guía 2, Práctica 3 y Simulacro.
+
 ## 1.0.1 · 10 Dec 2026 · 15:02
 
 ### Agregado

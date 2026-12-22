@@ -147,20 +147,22 @@
 <p class="sub" style="margin-top:28px;font-size:12.5px">Tus avances y resultados se guardan automáticamente en un servidor para que Jair pueda revisarlos y ajustar tu plan. Tu respaldo local sigue funcionando igual.</p>
 <p class="sub" id="estado-sync" style="font-size:12.5px;margin-top:6px"></p>
 <p class="sub" style="font-size:12.5px;margin-top:4px"><button type="button" class="btn sec" id="btn-enviar" style="padding:6px 12px;font-size:13px">Enviar mi avance ahora</button> <span id="envio-info"></span></p>
-<div class="vh-wrap"><span class="vh-txt" title="Versión del curso">v1.0.1 — build 2026-12-10</span></div>
+<div class="vh-wrap"><span class="vh-txt" title="Versión del curso">v1.1.0 — build 2026-12-22</span></div>
 </main>
 
-<script src="sync.js?v=1.0.1"></script>
+<script src="sync.js?v=1.1.0"></script>
 <script>
 const DEFAULT_HASH = "05759ede28e37523b246d84f100effa7a5eb1289c7bc927b0cde2bb0fd6165ad";
 const WEB3FORMS_KEY = "ed4b98c1-df0d-49b9-8522-976eb3bfc6ad";
-const DATA_KEYS = ["rene-diagnostico","rene-guia1","rene-guia2","rene-practica","rene-simulacro1","rene-pass-hash","rene-csat"];
+const DATA_KEYS = ["rene-diagnostico","rene-guia1","rene-guia2","rene-practica","rene-practica2","rene-practica3","rene-simulacro1","rene-pass-hash","rene-csat"];
 const MODS = [
   {k:"rene-diagnostico", n:"Paso 0", t:"Diagnóstico", d:"20 preguntas en 30 minutos para ver de dónde partes. Con tu resultado se ajusta tu ruta.", href:"diagnostico.html", kind:"sim", total:20, rev:"diagnostico-revision.html", rel:[]},
-  {k:"rene-guia1", n:"Paso 1", t:"Guía 1 · Conceptos base", d:"Servicios especializados, gobernanza, herramientas de SageMaker, prompts, métricas, inferencia y ML.", href:"guia-1.html", kind:"guia", rel:["svc","ml","gen"]},
-  {k:"rene-practica", n:"Paso 2", t:"Práctica interactiva", d:"16 ejercicios: une parejas, completa frases, ordena pasos y opción múltiple.", href:"practica.html", kind:"practica", rel:["svc","ml","gen"]},
-  {k:"rene-guia2", n:"Paso 3", t:"Guía 2 · Temas avanzados", d:"Seguridad y cumplimiento, kit de SageMaker, Q y Lex, cómo adaptar y evaluar modelos.", href:"guia-2.html", kind:"guia", rel:["gen","bed"]},
-  {k:"rene-simulacro1", n:"Paso 4", t:"Simulacro tipo examen", d:"65 preguntas, 90 minutos, los 5 dominios con el peso oficial. Se califica solo.", href:"simulacro.html", kind:"sim", total:65, rev:"simulacro-revision.html", rel:["final"]},
+  {k:"rene-guia1", n:"Paso 1", t:"Guía 1 · Conceptos base", d:"Servicios especializados, gobernanza, herramientas de SageMaker, prompts, métricas, inferencia y ML. Pon atención a los temas 1 a 4 y al 6.", href:"guia-1.html", kind:"guia", rel:["svc","ml","gen"]},
+  {k:"rene-practica", n:"Paso 2", t:"Práctica 1 · Interactiva", d:"16 ejercicios: une parejas, completa frases, ordena pasos y opción múltiple.", href:"practica.html", kind:"practica", rel:["svc","ml","gen"]},
+  {k:"rene-practica2", n:"Paso 3", t:"Práctica 2 · Tus errores", d:"15 ejercicios con lo que fallaste en el diagnóstico: temperatura, Clarify, A2I, alucinaciones, ROUGE y BLEU, few-shot, IAM, Guardrails y batch inference.", href:"practica-2.html", kind:"practica", rel:["svc","gen","bed"]},
+  {k:"rene-guia2", n:"Paso 4", t:"Guía 2 · Temas avanzados", d:"Seguridad y cumplimiento, kit de SageMaker, Q y Lex, cómo adaptar y evaluar modelos.", href:"guia-2.html", kind:"guia", rel:["gen","bed"]},
+  {k:"rene-practica3", n:"Paso 5", t:"Práctica 3 · Refuerzo", d:"14 ejercicios con preguntas nuevas en tus temas más débiles: IA responsable, Guardrails, Agents, evaluación de modelos, seguridad e inferencia.", href:"practica-3.html", kind:"practica", rel:["svc","gen","bed"]},
+  {k:"rene-simulacro1", n:"Paso 6", t:"Simulacro tipo examen", d:"65 preguntas, 90 minutos, los 5 dominios con el peso oficial. Se califica solo.", href:"simulacro.html", kind:"sim", total:65, rev:"simulacro-revision.html", rel:["final"]},
   {k:null, rel:[], n:"Repaso", t:"Hoja de contrastes", d:"Tablas con las parejas de servicios que más se confunden y un truco para cada una.", href:"contrastes.html", kind:"lectura"}
 ];
 async function sha(s){ const b=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
@@ -185,11 +187,13 @@ function status(m){
 }
 
 // ---------- Tu siguiente paso (Rene) ----------
-const ORDEN=["rene-diagnostico","rene-guia1","rene-practica","rene-guia2","rene-simulacro1"];
+const ORDEN=["rene-diagnostico","rene-guia1","rene-practica","rene-practica2","rene-guia2","rene-practica3","rene-simulacro1"];
 const PORQUE={
   "rene-diagnostico":"Son 20 preguntas para ver de dónde partes. Con tu resultado se ajusta tu ruta y sabrás en qué temas enfocarte.",
   "rene-guia1":"Los conceptos base del examen y los servicios que más se confunden, con tablas, tarjetas y ejercicios.",
   "rene-practica":"Pones a prueba lo de la Guía 1: une parejas, completa frases y ordena pasos, con retroalimentación al momento.",
+  "rene-practica2":"Hecha con lo que fallaste en el diagnóstico. Aquí aprendes cada error en el momento, con la explicación de por qué tu respuesta no era la correcta.",
+  "rene-practica3":"Preguntas nuevas en tus temas más débiles (IA responsable, Guardrails, Agents, evaluación y seguridad) antes del simulacro.",
   "rene-guia2":"Los temas avanzados: seguridad, kit de SageMaker, asistentes de AWS y cómo adaptar y evaluar modelos.",
   "rene-simulacro1":"65 preguntas en 90 minutos, igual que el examen real. Busca un rato sin interrupciones."
 };
@@ -203,7 +207,7 @@ function renderNext(){
   document.querySelectorAll(".mod").forEach(x=>x.classList.remove("is-next"));
   if(!n){ el.innerHTML='<div class="k">Tu siguiente paso</div><h2>Terminaste todo el curso</h2><p>Revisa tu calificación del simulacro. Si sacaste 80% o más, ya puedes agendar el examen. Si no, repasa los temas que fallaste y vuelve a intentarlo.</p><div class="row"><a class="btn" href="simulacro-revision.html">Ver mi calificación</a></div>'; return; }
   const b=badge(n.m), extra=n.started?(n.m.kind==="sim"?Object.keys(n.st.a||{}).length+" de "+n.m.total+" contestadas.":"Ya empezaste; sigue donde te quedaste."):"";
-  el.innerHTML='<div class="k">Tu siguiente paso · '+n.m.n+' de 4</div><h2>'+n.m.t+'</h2><p>'+PORQUE[n.m.k]+'</p>'+
+  el.innerHTML='<div class="k">Tu siguiente paso · '+n.m.n+' de '+(ORDEN.length-1)+'</div><h2>'+n.m.t+'</h2><p>'+PORQUE[n.m.k]+'</p>'+
     '<div class="meta">'+(b&&b.c!=="na"?'Según tu diagnóstico: <b>'+b.t+'</b>. ':'')+extra+'</div>'+
     '<div class="row"><a class="btn" href="'+n.m.href+'">'+(n.started?"Continuar":"Empezar")+'</a></div>';
   const card=document.querySelector('.mod[data-k="'+n.m.k+'"]');
